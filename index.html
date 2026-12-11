@@ -1,163 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore free printable coloring pages and enjoy coloring online at My Color Books.">
-  <meta name="theme-color" content="#fff8f0">
-  <title>My Color Books | Color, Create & Smile</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff7fb">
+<title>My Color Books — Coloring Studio</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="My Color Books home">
-      <span class="brand-icon">✿</span><span>My Color <b>Books</b></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-    <nav id="mainNav">
-      <a href="#home">Home</a><a href="#categories">Categories</a>
-      <a href="#studio">Color Online</a><a href="#freebies">Free Pages</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <span class="eyebrow">A little color makes a big difference</span>
-        <h1>Color your <span>happy place.</span></h1>
-        <p>Discover lovely coloring pages, relax with your favorite colors, and let your imagination shine.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#studio">Start Coloring <span>→</span></a>
-          <a class="btn secondary" href="#categories">Explore Pages</a>
-        </div>
-        <div class="hero-note"><span>✦</span> Fun for curious kids and creative grown-ups</div>
-      </div>
-      <div class="hero-art" aria-label="Decorative coloring illustration">
-        <div class="sun"></div><div class="art-card">
-          <svg viewBox="0 0 360 300" role="img" aria-label="Simple flower coloring illustration">
-            <path d="M180 155 C175 195 177 230 180 270" fill="none" stroke="#34343b" stroke-width="5" stroke-linecap="round"/>
-            <path d="M178 220 C130 180 110 220 155 238 C169 243 176 234 178 220Z" fill="#c9efd9" stroke="#34343b" stroke-width="4"/>
-            <path d="M181 242 C225 200 255 235 208 255 C193 260 184 253 181 242Z" fill="#c9efd9" stroke="#34343b" stroke-width="4"/>
-            <g stroke="#34343b" stroke-width="4">
-              <ellipse cx="180" cy="92" rx="27" ry="49" fill="#ffe2a6"/>
-              <ellipse cx="180" cy="92" rx="27" ry="49" fill="#ffe2a6" transform="rotate(60 180 125)"/>
-              <ellipse cx="180" cy="92" rx="27" ry="49" fill="#ffe2a6" transform="rotate(120 180 125)"/>
-              <circle cx="180" cy="125" r="27" fill="#ffd0dc"/>
-            </g>
-            <circle cx="170" cy="121" r="3" fill="#34343b"/><circle cx="190" cy="121" r="3" fill="#34343b"/>
-            <path d="M173 133 Q180 140 187 133" fill="none" stroke="#34343b" stroke-width="3" stroke-linecap="round"/>
-            <path d="M65 270 Q180 255 295 270" fill="none" stroke="#34343b" stroke-width="4" stroke-linecap="round"/>
-          </svg>
-          <span class="spark s1">✦</span><span class="spark s2">✿</span><span class="spark s3">✧</span>
-        </div>
-        <div class="floating-tag">Color • Create • Smile</div>
-      </div>
-    </section>
-
-    <section class="feature-strip" aria-label="Website features">
-      <div class="feature-item"><span>🎨</span><div><b>Color online</b><small>Bring every page to life</small></div></div>
-      <div class="feature-item"><span>🖨️</span><div><b>Print at home</b><small>Creative fun anytime</small></div></div>
-      <div class="feature-item"><span>💛</span><div><b>Made for everyone</b><small>Kids, families and artists</small></div></div>
-    </section>
-
-    <section class="section" id="categories">
-      <div class="section-heading">
-        <div><span class="eyebrow">Find your favorite</span><h2>Explore categories</h2></div>
-        <p>Choose a theme and find your next creative moment.</p>
-      </div>
-      <div class="category-grid">
-        <a class="category cat-pink" href="#freebies"><span class="cat-icon">🧸</span><b>Kids Coloring Books</b><small>Playful pages for little artists</small></a>
-        <a class="category cat-green" href="#freebies"><span class="cat-icon">🦋</span><b>Animals & Birds</b><small>Wild, wonderful and cute</small></a>
-        <a class="category cat-blue" href="#freebies"><span class="cat-icon">🚗</span><b>Cars & Vehicles</b><small>Vroom into creativity</small></a>
-        <a class="category cat-purple" href="#freebies"><span class="cat-icon">🏰</span><b>Princess & Fantasy</b><small>Magical worlds to color</small></a>
-        <a class="category cat-yellow" href="#freebies"><span class="cat-icon">🌼</span><b>Flowers & Mandala</b><small>Relax, focus and unwind</small></a>
-        <a class="category cat-orange" href="#freebies"><span class="cat-icon">📚</span><b>Educational Coloring</b><small>Learn while having fun</small></a>
-      </div>
-    </section>
-
-    <section class="studio-section" id="studio">
-      <div class="section-heading">
-        <div><span class="eyebrow">Your creative corner</span><h2>Online Coloring Studio</h2></div>
-        <p>Pick a color and draw right on the page. Works on phones, tablets and computers.</p>
-      </div>
-      <div class="studio">
-        <aside class="tools-panel">
-          <h3>Color palette</h3>
-          <div class="palette" id="palette">
-            <button class="swatch selected" style="--swatch:#f15b78" data-color="#f15b78" aria-label="Pink"></button>
-            <button class="swatch" style="--swatch:#ffad5a" data-color="#ffad5a" aria-label="Orange"></button>
-            <button class="swatch" style="--swatch:#ffd45c" data-color="#ffd45c" aria-label="Yellow"></button>
-            <button class="swatch" style="--swatch:#65bd87" data-color="#65bd87" aria-label="Green"></button>
-            <button class="swatch" style="--swatch:#57b9d7" data-color="#57b9d7" aria-label="Blue"></button>
-            <button class="swatch" style="--swatch:#8d79d6" data-color="#8d79d6" aria-label="Purple"></button>
-            <button class="swatch" style="--swatch:#8b5b43" data-color="#8b5b43" aria-label="Brown"></button>
-            <button class="swatch" style="--swatch:#34343b" data-color="#34343b" aria-label="Black"></button>
-            <button class="swatch" style="--swatch:#ffffff" data-color="#ffffff" aria-label="White"></button>
-          </div>
-          <label class="size-label" for="brushSize">Brush size <output id="sizeValue">12</output></label>
-          <input id="brushSize" type="range" min="3" max="36" value="12">
-          <div class="tool-buttons">
-            <button class="tool-btn active" id="brushBtn">✎ Brush</button>
-            <button class="tool-btn" id="eraserBtn">⌫ Eraser</button>
-            <button class="tool-btn" id="undoBtn">↶ Undo</button>
-            <button class="tool-btn" id="clearBtn">✕ Clear</button>
-          </div>
-          <label class="upload-btn" for="imageUpload">＋ Open your own page</label>
-          <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/svg+xml" hidden>
-          <button class="btn primary download-btn" id="downloadBtn">Download my artwork ↓</button>
-          <p class="privacy-note">Your drawing stays in this browser. It is not uploaded to a server.</p>
-        </aside>
-        <div class="canvas-wrap">
-          <div class="canvas-top"><span>🌷 My coloring page</span><span class="live-dot">Ready to color</span></div>
-          <div class="drawing-area" id="drawingArea">
-            <svg id="sampleDrawing" viewBox="0 0 600 470" role="img" aria-label="Flower coloring page">
-              <rect width="600" height="470" fill="white"/>
-              <path d="M299 250 C293 310 296 365 300 415" fill="none" stroke="#202027" stroke-width="8" stroke-linecap="round"/>
-              <path d="M298 345 C220 280 178 347 250 375 C276 386 291 370 298 345Z" fill="white" stroke="#202027" stroke-width="7"/>
-              <path d="M301 380 C375 305 420 370 346 405 C320 416 306 399 301 380Z" fill="white" stroke="#202027" stroke-width="7"/>
-              <g fill="white" stroke="#202027" stroke-width="7">
-                <ellipse cx="300" cy="125" rx="48" ry="83"/>
-                <ellipse cx="300" cy="125" rx="48" ry="83" transform="rotate(60 300 205)"/>
-                <ellipse cx="300" cy="125" rx="48" ry="83" transform="rotate(120 300 205)"/>
-                <circle cx="300" cy="205" r="49"/>
-              </g>
-              <circle cx="284" cy="199" r="5" fill="#202027"/><circle cx="316" cy="199" r="5" fill="#202027"/>
-              <path d="M286 220 Q300 235 314 220" fill="none" stroke="#202027" stroke-width="5" stroke-linecap="round"/>
-              <path d="M110 420 Q300 400 490 420" fill="none" stroke="#202027" stroke-width="6" stroke-linecap="round"/>
-              <path d="M110 420 l-16 -13 m16 13 l-4 18 M490 420 l16 -13 m-16 13 l4 18" fill="none" stroke="#202027" stroke-width="5" stroke-linecap="round"/>
-              <path d="M100 80 l10 -20 10 20 20 10 -20 10 -10 20 -10 -20 -20 -10Z" fill="white" stroke="#202027" stroke-width="4"/>
-              <path d="M475 110 l8 -16 8 16 16 8 -16 8 -8 16 -8 -16 -16 -8Z" fill="white" stroke="#202027" stroke-width="4"/>
-            </svg>
-            <canvas id="paintCanvas"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section freebies" id="freebies">
-      <div class="section-heading">
-        <div><span class="eyebrow">A gift for your imagination</span><h2>Free coloring pages</h2></div>
-        <span class="coming-soon">More pages coming soon</span>
-      </div>
-      <div class="empty-state">
-        <div class="empty-illustration">🖍️</div>
-        <h3>New pages are on the way!</h3>
-        <p>Our first printable collections will appear here soon. For now, try the Online Coloring Studio above.</p>
-        <a class="btn secondary" href="#studio">Try the coloring studio</a>
-      </div>
-    </section>
-
-    <section class="newsletter">
-      <div><span class="eyebrow">Stay in the loop</span><h2>Fresh pages, happy days.</h2><p>New coloring collections will be added regularly.</p></div>
-      <a class="btn primary" href="#categories">Explore categories →</a>
-    </section>
-  </main>
-
-  <footer>
-    <a class="brand" href="#home"><span class="brand-icon">✿</span><span>My Color <b>Books</b></span></a>
-    <p>Color • Create • Smile</p>
-    <small>© <span id="year"></span> My Color Books. Made for creative moments.</small>
-  </footer>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="logo">✿</span> My Color <b>Books</b></a>
+  <nav><a href="#books">Books</a><a href="#studio">Coloring Studio</a></nav>
+</header>
+<main id="home">
+<section class="hero">
+ <div><span class="eyebrow">FREE CREATIVE PLAYGROUND</span><h1>Your colors.<br><em>Your imagination.</em></h1>
+ <p>Open one of our coloring books, upload your own PDF or picture, or start with a blank page. Color it your way and save your artwork.</p>
+ <a class="primary" href="#studio">Start Coloring ↓</a></div>
+ <div class="hero-art"><div class="rainbow">🌈</div><div class="art-paper">✿<br><b>COLOR<br>YOUR<br>WORLD</b></div><span>✏️</span></div>
+</section>
+<section class="section" id="books">
+ <div class="section-head"><div><span class="eyebrow">CHOOSE A COLLECTION</span><h2>Free coloring books</h2><p>Open a book in the studio, or download its PDF.</p></div><span class="count">6 BOOKS · 42 PAGES</span></div>
+ <div class="books-grid">
+  <article class="book"><div class="book-icon">🌞</div><h3>Kids Coloring Books</h3><p>Fun and simple pictures for little artists.</p><button onclick="loadBook('Kids_Coloring_Book.pdf')">Color this book</button><a href="Kids_Coloring_Book.pdf" download>Download PDF ↓</a></article>
+  <article class="book"><div class="book-icon">🦁</div><h3>Animals & Birds</h3><p>Explore friendly animals and birds.</p><button onclick="loadBook('Animals_and_Birds_Coloring_Book.pdf')">Color this book</button><a href="Animals_and_Birds_Coloring_Book.pdf" download>Download PDF ↓</a></article>
+  <article class="book"><div class="book-icon">🚗</div><h3>Cars & Vehicles</h3><p>Vehicles, journeys and things that go.</p><button onclick="loadBook('Cars_and_Vehicles_Coloring_Book.pdf')">Color this book</button><a href="Cars_and_Vehicles_Coloring_Book.pdf" download>Download PDF ↓</a></article>
+  <article class="book"><div class="book-icon">👑</div><h3>Princess & Fantasy</h3><p>Magical worlds and fantasy fun.</p><button onclick="loadBook('Princess_and_Fantasy_Coloring_Book.pdf')">Color this book</button><a href="Princess_and_Fantasy_Coloring_Book.pdf" download>Download PDF ↓</a></article>
+  <article class="book"><div class="book-icon">🌼</div><h3>Flowers & Mandala</h3><p>Relax with flowers and patterns.</p><button onclick="loadBook('Flowers_and_Mandala_Coloring_Book.pdf')">Color this book</button><a href="Flowers_and_Mandala_Coloring_Book.pdf" download>Download PDF ↓</a></article>
+  <article class="book"><div class="book-icon">🔤</div><h3>Educational Pages</h3><p>Learn letters, numbers and shapes.</p><button onclick="loadBook('Educational_Coloring_Book.pdf')">Color this book</button><a href="Educational_Coloring_Book.pdf" download>Download PDF ↓</a></article>
+ </div>
+</section>
+<section class="studio-section" id="studio">
+ <div class="section-head"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Online coloring studio</h2><p>Pick a page and start coloring. Your work stays in your browser until you download it.</p></div></div>
+ <div class="studio-layout">
+  <aside class="tools">
+   <h3>1. Choose a page</h3>
+   <label class="file-label">Upload PDF or image<input id="fileInput" type="file" accept="application/pdf,image/*"></label>
+   <button class="secondary" id="blankBtn">＋ Create blank page</button>
+   <div class="page-row"><label for="pageSelect">Page</label><select id="pageSelect" disabled><option>1</option></select><span id="pageCount">Blank page</span></div>
+   <hr>
+   <h3>2. Choose a tool</h3>
+   <div class="tool-grid">
+    <button class="tool active" data-tool="brush">🖌 Brush</button>
+    <button class="tool" data-tool="pencil">✏️ Pencil</button>
+    <button class="tool" data-tool="marker">🖍 Marker</button>
+    <button class="tool" data-tool="highlighter">🟨 Highlighter</button>
+    <button class="tool" data-tool="eraser">⌫ Eraser</button>
+   </div>
+   <hr>
+   <h3>3. Pick any color</h3>
+   <div class="color-line"><input type="color" id="customColor" value="#f04484"><span id="colorCode">#F04484</span></div>
+   <div class="swatches" id="swatches">
+    <button style="--c:#f04484" data-color="#f04484" aria-label="Pink"></button><button style="--c:#ff5b45" data-color="#ff5b45" aria-label="Red"></button><button style="--c:#ff9f1c" data-color="#ff9f1c" aria-label="Orange"></button><button style="--c:#ffd43b" data-color="#ffd43b" aria-label="Yellow"></button><button style="--c:#42b883" data-color="#42b883" aria-label="Green"></button><button style="--c:#16a6a1" data-color="#16a6a1" aria-label="Teal"></button><button style="--c:#4385f5" data-color="#4385f5" aria-label="Blue"></button><button style="--c:#805ad5" data-color="#805ad5" aria-label="Purple"></button><button style="--c:#8b5e3c" data-color="#8b5e3c" aria-label="Brown"></button><button style="--c:#222222" data-color="#222222" aria-label="Black"></button><button style="--c:#ffffff" data-color="#ffffff" aria-label="White"></button><button style="--c:#a0a7b4" data-color="#a0a7b4" aria-label="Grey"></button>
+   </div>
+   <hr>
+   <h3>4. Brush size</h3>
+   <div class="size-line"><input id="brushSize" type="range" min="1" max="60" value="12"><b id="sizeValue">12 px</b></div>
+   <div class="actions"><button id="undoBtn" class="secondary">↶ Undo</button><button id="clearBtn" class="secondary">Clear page</button></div>
+   <button id="downloadBtn" class="download-main">⬇ Download colored page (PNG)</button>
+   <p class="hint">Tip: On a phone or tablet, use your finger or a stylus to color.</p>
+  </aside>
+  <div class="canvas-area">
+   <div class="canvas-top"><b id="canvasTitle">Blank coloring page</b><span>Portrait page</span></div>
+   <div class="paper-wrap" id="paperWrap"><canvas id="pageCanvas" width="800" height="1100"></canvas><canvas id="drawCanvas" width="800" height="1100"></canvas></div>
+   <p class="canvas-help">Your drawing is placed on top of the page. Download to save a combined image.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer><a class="brand" href="#home">✿ My Color <b>Books</b></a><p>Free pages. Happy coloring. © 2026 My Color Books</p></footer>
+<script src="app.js"></script>
+</body></html>

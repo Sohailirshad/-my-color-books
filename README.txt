@@ -1,22 +1,10 @@
-MY COLOR BOOKS - STARTER WEBSITE
-
-Files:
-- index.html: website pages and content
-- style.css: responsive design
-- app.js: online drawing studio tools
-
-Preview:
-Open index.html in a browser.
-
-Free publishing option:
-1. Create a GitHub account at https://github.com/
-2. Create a new PUBLIC repository named my-color-books
-3. Upload index.html, style.css, app.js and README.txt to the repository root.
-4. Open Settings > Pages.
-5. Under Build and deployment, choose Deploy from a branch.
-6. Select branch main and folder /(root), then Save.
-7. GitHub will provide your public website address.
-
-This is a front-end starter. It does not yet include user accounts, a cloud admin panel,
-persistent product uploads, checkout/payment processing, or Google AdSense approval.
-Add original coloring books and legal/privacy pages before applying for AdSense.
+MY COLOR BOOKS - COLORING STUDIO UPDATE
+Upload ALL files in this folder to the ROOT of your GitHub repository.
+Replace index.html and style.css if asked. Upload app.js and all six PDF files too.
+Keep these files together in the same root folder:
+index.html, style.css, app.js, and all six PDFs.
+Commit changes, wait a few minutes, then refresh your website.
+Features: open included PDF books, upload your own PDF/image, choose PDF pages,
+create a blank page, brush/pencil/marker/highlighter/eraser, custom color picker,
+preset colors, adjustable brush size, undo, clear, and download colored page as PNG.
+PDF viewing uses PDF.js from a CDN, so PDF rendering needs an internet connection.
