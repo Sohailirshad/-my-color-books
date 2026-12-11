@@ -1,73 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff7fb">
-<title>My Color Books — Coloring Studio</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8fb">
+<meta name="description" content="Browse free coloring books, color your favorite pages, upload your own art and download your creations.">
+<title>My Color Books — Creative Coloring Studio</title><link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="stylesheet" href="style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#home"><span class="logo">✿</span> My Color <b>Books</b></a>
-  <nav><a href="#books">Books</a><a href="#studio">Coloring Studio</a></nav>
-</header>
+<header class="topbar"><a class="brand" href="#home" aria-label="My Color Books home"><span class="brand-mark">✿</span> My Color <b>Books</b></a><nav><a href="#books">Collections</a><a href="#studio" id="navStudio">Coloring Studio</a></nav><a class="nav-cta" href="#studio">Start creating <span>↗</span></a></header>
 <main id="home">
-<section class="hero">
- <div><span class="eyebrow">FREE CREATIVE PLAYGROUND</span><h1>Your colors.<br><em>Your imagination.</em></h1>
- <p>Open one of our coloring books, upload your own PDF or picture, or start with a blank page. Color it your way and save your artwork.</p>
- <a class="primary" href="#studio">Start Coloring ↓</a></div>
- <div class="hero-art"><div class="rainbow">🌈</div><div class="art-paper">✿<br><b>COLOR<br>YOUR<br>WORLD</b></div><span>✏️</span></div>
-</section>
-<section class="section" id="books">
- <div class="section-head"><div><span class="eyebrow">CHOOSE A COLLECTION</span><h2>Free coloring books</h2><p>Open a book in the studio, or download its PDF.</p></div><span class="count">6 BOOKS · 42 PAGES</span></div>
- <div class="books-grid">
-  <article class="book"><div class="book-icon">🌞</div><h3>Kids Coloring Books</h3><p>Fun and simple pictures for little artists.</p><button onclick="loadBook('Kids_Coloring_Book.pdf')">Color this book</button><a href="Kids_Coloring_Book.pdf" download>Download PDF ↓</a></article>
-  <article class="book"><div class="book-icon">🦁</div><h3>Animals & Birds</h3><p>Explore friendly animals and birds.</p><button onclick="loadBook('Animals_and_Birds_Coloring_Book.pdf')">Color this book</button><a href="Animals_and_Birds_Coloring_Book.pdf" download>Download PDF ↓</a></article>
-  <article class="book"><div class="book-icon">🚗</div><h3>Cars & Vehicles</h3><p>Vehicles, journeys and things that go.</p><button onclick="loadBook('Cars_and_Vehicles_Coloring_Book.pdf')">Color this book</button><a href="Cars_and_Vehicles_Coloring_Book.pdf" download>Download PDF ↓</a></article>
-  <article class="book"><div class="book-icon">👑</div><h3>Princess & Fantasy</h3><p>Magical worlds and fantasy fun.</p><button onclick="loadBook('Princess_and_Fantasy_Coloring_Book.pdf')">Color this book</button><a href="Princess_and_Fantasy_Coloring_Book.pdf" download>Download PDF ↓</a></article>
-  <article class="book"><div class="book-icon">🌼</div><h3>Flowers & Mandala</h3><p>Relax with flowers and patterns.</p><button onclick="loadBook('Flowers_and_Mandala_Coloring_Book.pdf')">Color this book</button><a href="Flowers_and_Mandala_Coloring_Book.pdf" download>Download PDF ↓</a></article>
-  <article class="book"><div class="book-icon">🔤</div><h3>Educational Pages</h3><p>Learn letters, numbers and shapes.</p><button onclick="loadBook('Educational_Coloring_Book.pdf')">Color this book</button><a href="Educational_Coloring_Book.pdf" download>Download PDF ↓</a></article>
- </div>
-</section>
-<section class="studio-section" id="studio">
- <div class="section-head"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Online coloring studio</h2><p>Pick a page and start coloring. Your work stays in your browser until you download it.</p></div></div>
- <div class="studio-layout">
-  <aside class="tools">
-   <h3>1. Choose a page</h3>
-   <label class="file-label">Upload PDF or image<input id="fileInput" type="file" accept="application/pdf,image/*"></label>
-   <button class="secondary" id="blankBtn">＋ Create blank page</button>
-   <div class="page-row"><label for="pageSelect">Page</label><select id="pageSelect" disabled><option>1</option></select><span id="pageCount">Blank page</span></div>
-   <hr>
-   <h3>2. Choose a tool</h3>
-   <div class="tool-grid">
-    <button class="tool active" data-tool="brush">🖌 Brush</button>
-    <button class="tool" data-tool="pencil">✏️ Pencil</button>
-    <button class="tool" data-tool="marker">🖍 Marker</button>
-    <button class="tool" data-tool="highlighter">🟨 Highlighter</button>
-    <button class="tool" data-tool="eraser">⌫ Eraser</button>
-   </div>
-   <hr>
-   <h3>3. Pick any color</h3>
-   <div class="color-line"><input type="color" id="customColor" value="#f04484"><span id="colorCode">#F04484</span></div>
-   <div class="swatches" id="swatches">
-    <button style="--c:#f04484" data-color="#f04484" aria-label="Pink"></button><button style="--c:#ff5b45" data-color="#ff5b45" aria-label="Red"></button><button style="--c:#ff9f1c" data-color="#ff9f1c" aria-label="Orange"></button><button style="--c:#ffd43b" data-color="#ffd43b" aria-label="Yellow"></button><button style="--c:#42b883" data-color="#42b883" aria-label="Green"></button><button style="--c:#16a6a1" data-color="#16a6a1" aria-label="Teal"></button><button style="--c:#4385f5" data-color="#4385f5" aria-label="Blue"></button><button style="--c:#805ad5" data-color="#805ad5" aria-label="Purple"></button><button style="--c:#8b5e3c" data-color="#8b5e3c" aria-label="Brown"></button><button style="--c:#222222" data-color="#222222" aria-label="Black"></button><button style="--c:#ffffff" data-color="#ffffff" aria-label="White"></button><button style="--c:#a0a7b4" data-color="#a0a7b4" aria-label="Grey"></button>
-   </div>
-   <hr>
-   <h3>4. Brush size</h3>
-   <div class="size-line"><input id="brushSize" type="range" min="1" max="60" value="12"><b id="sizeValue">12 px</b></div>
-   <div class="actions"><button id="undoBtn" class="secondary">↶ Undo</button><button id="clearBtn" class="secondary">Clear page</button></div>
-   <button id="downloadBtn" class="download-main">⬇ Download colored page (PNG)</button>
-   <p class="hint">Tip: On a phone or tablet, use your finger or a stylus to color.</p>
-  </aside>
-  <div class="canvas-area">
-   <div class="canvas-top"><b id="canvasTitle">Blank coloring page</b><span>Portrait page</span></div>
-   <div class="paper-wrap" id="paperWrap"><canvas id="pageCanvas" width="800" height="1100"></canvas><canvas id="drawCanvas" width="800" height="1100"></canvas></div>
-   <p class="canvas-help">Your drawing is placed on top of the page. Download to save a combined image.</p>
-  </div>
- </div>
-</section>
-</main>
-<footer><a class="brand" href="#home">✿ My Color <b>Books</b></a><p>Free pages. Happy coloring. © 2026 My Color Books</p></footer>
-<script src="app.js"></script>
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><span></span> A LITTLE COLOR GOES A LONG WAY</div><h1>Make room for<br><em>more wonder.</em></h1><p>Pick a page, bring it to life, and make something wonderfully yours. A happy little creative space for artists of every age.</p><div class="hero-actions"><a class="btn btn-primary" href="#books">Explore coloring books <span>→</span></a><a class="text-link" href="#studio">Open the studio <span>↗</span></a></div><div class="hero-note"><span class="avatar-dots">✦ ✿ ✧</span> Six collections · Free to color · Made for everyone</div></div><div class="hero-visual" aria-label="Coloring inspiration"><div class="sun-doodle">✳</div><div class="float-note note-one">MAKE<br>IT COLORFUL</div><div class="hero-sheet sheet-back"></div><div class="hero-sheet sheet-front"><div class="sheet-top">A PAGE FULL OF POSSIBILITIES</div><div class="flower-doodle">✿</div><div class="sheet-caption">YOUR<br><b>MASTERPIECE</b></div><div class="sheet-colors"><i></i><i></i><i></i><i></i></div></div><div class="float-note note-two">♡ CREATE<br>HAPPILY</div><div class="sparkle s1">✧</div><div class="sparkle s2">✦</div></div></section>
+<section class="collections section" id="books"><div class="section-heading"><div><div class="eyebrow">FIND YOUR HAPPY PLACE</div><h2>Explore the collections<span class="pink-dot">.</span></h2><p>Six little worlds, filled with pages waiting for your colors.</p></div><div class="collection-count"><strong>06</strong><span>COLORING<br>COLLECTIONS</span></div></div>
+<div class="books-grid">
+<article class="book-card card-kids"><div class="book-art"><span>☀</span><b>PLAY<br>TIME</b><i>✿</i></div><div class="book-meta"><span class="card-tag">01 · LITTLE ARTISTS</span><h3>Kids Coloring Books</h3><p>Fun, friendly pictures for curious little creators.</p><button class="card-action" onclick="openBook('Kids_Coloring_Book.pdf')">Explore book <span>↗</span></button><a class="card-download" href="Kids_Coloring_Book.pdf" download>Download original PDF ↓</a></div></article>
+<article class="book-card card-animals"><div class="book-art"><span>♧</span><b>WILD<br>WORLD</b><i>🐾</i></div><div class="book-meta"><span class="card-tag">02 · NATURE</span><h3>Animals &amp; Birds</h3><p>Meet the wonderful creatures of our world.</p><button class="card-action" onclick="openBook('Animals_and_Birds_Coloring_Book.pdf')">Explore book <span>↗</span></button><a class="card-download" href="Animals_and_Birds_Coloring_Book.pdf" download>Download original PDF ↓</a></div></article>
+<article class="book-card card-cars"><div class="book-art"><span>✦</span><b>READY<br>TO ROLL</b><i>🚗</i></div><div class="book-meta"><span class="card-tag">03 · ADVENTURE</span><h3>Cars &amp; Vehicles</h3><p>Color the wheels, wings and roads ahead.</p><button class="card-action" onclick="openBook('Cars_and_Vehicles_Coloring_Book.pdf')">Explore book <span>↗</span></button><a class="card-download" href="Cars_and_Vehicles_Coloring_Book.pdf" download>Download original PDF ↓</a></div></article>
+<article class="book-card card-fantasy"><div class="book-art"><span>✧</span><b>ONCE<br>UPON A TIME</b><i>♕</i></div><div class="book-meta"><span class="card-tag">04 · IMAGINATION</span><h3>Princess &amp; Fantasy</h3><p>Dream up castles, magic and faraway lands.</p><button class="card-action" onclick="openBook('Princess_and_Fantasy_Coloring_Book.pdf')">Explore book <span>↗</span></button><a class="card-download" href="Princess_and_Fantasy_Coloring_Book.pdf" download>Download original PDF ↓</a></div></article>
+<article class="book-card card-flowers"><div class="book-art"><span>❀</span><b>GROW<br>IN COLOR</b><i>❋</i></div><div class="book-meta"><span class="card-tag">05 · SLOW MOMENTS</span><h3>Flowers &amp; Mandala</h3><p>Find your calm in petals and patterns.</p><button class="card-action" onclick="openBook('Flowers_and_Mandala_Coloring_Book.pdf')">Explore book <span>↗</span></button><a class="card-download" href="Flowers_and_Mandala_Coloring_Book.pdf" download>Download original PDF ↓</a></div></article>
+<article class="book-card card-learning"><div class="book-art"><span>✎</span><b>CURIOUS<br>MINDS</b><i>ABC</i></div><div class="book-meta"><span class="card-tag">06 · LEARNING</span><h3>Educational Coloring Pages</h3><p>Discover letters, numbers and shapes.</p><button class="card-action" onclick="openBook('Educational_Coloring_Book.pdf')">Explore book <span>↗</span></button><a class="card-download" href="Educational_Coloring_Book.pdf" download>Download original PDF ↓</a></div></article>
+</div></section>
+<section class="studio-section" id="studio"><div class="studio-intro"><div><div class="eyebrow">YOUR CREATIVE CORNER</div><h2>Welcome to the studio<span class="pink-dot">.</span></h2><p>Choose a book, bring your own page, or start with a fresh blank canvas.</p></div><div class="studio-stamp">MAKE<br><b>ART</b><br>EVERY DAY ✳</div></div>
+<div class="studio-shell">
+<div class="studio-library" id="libraryView"><div class="library-heading"><div><span class="step-label">STEP 01</span><h3>What would you like to color?</h3><p>Choose one of our books or bring a page of your own.</p></div></div><div class="library-options"><button class="library-option" onclick="openBook('Kids_Coloring_Book.pdf')"><span class="option-icon">📚</span><span><b>Browse coloring books</b><small>Explore all six collections</small></span><strong>→</strong></button><label class="library-option upload-option"><span class="option-icon">↑</span><span><b>Upload your own page</b><small>PDF, JPG or PNG · stays on your device</small><input id="fileInput" type="file" accept="application/pdf,image/jpeg,image/png"></span><strong>＋</strong></label><button class="library-option" id="blankBtn"><span class="option-icon">✎</span><span><b>Create a blank page</b><small>A fresh canvas for your imagination</small></span><strong>→</strong></button></div><div class="library-foot"><span>✿</span> Your files stay on your device. Nothing is uploaded to a server.</div></div>
+<div class="book-view" id="bookView" hidden><div class="view-toolbar"><button class="back-button" id="backLibrary">← Library</button><div><span class="step-label">YOUR COLORING BOOK</span><h3 id="bookTitle">Coloring book</h3></div><div class="view-page-info" id="viewPageInfo">Page 1 of 1</div></div><div class="book-stage"><button class="round-control" id="prevPage" aria-label="Previous page">‹</button><div class="book-paper"><div class="page-curl"></div><canvas id="previewCanvas" width="800" height="1100"></canvas></div><button class="round-control" id="nextPage" aria-label="Next page">›</button></div><div class="book-controls"><label>PAGE <select id="pageSelect" aria-label="Select page"><option value="1">1</option></select></label><div class="page-progress"><span id="pageProgress"></span></div><button class="btn btn-primary" id="colorPageBtn">Color this page <span>→</span></button></div></div>
+<div class="editor-view" id="editorView" hidden><div class="editor-header"><button class="back-button" id="backToLibrary">← Back to library</button><div class="editor-title"><span class="step-label">STEP 02 · MAKE IT YOURS</span><h3 id="editorPageTitle">Your coloring page</h3></div><div class="editor-page-nav" id="editorPageNav" hidden><button id="editorPrevPage" aria-label="Previous PDF page">‹</button><select id="editorPageSelect" aria-label="Choose PDF page"></select><button id="editorNextPage" aria-label="Next PDF page">›</button></div><div class="editor-head-actions"><button class="icon-button" id="undoBtn" title="Undo" aria-label="Undo">↶</button><button class="icon-button" id="redoBtn" title="Redo" aria-label="Redo">↷</button></div></div>
+<div class="editor-layout"><aside class="tool-panel"><div class="panel-group"><div class="panel-label">TOOLS <span>01</span></div><div class="tool-grid"><button class="tool active" data-tool="brush"><span>🖌</span>Brush</button><button class="tool" data-tool="pencil"><span>✎</span>Pencil</button><button class="tool" data-tool="marker"><span>🖍</span>Marker</button><button class="tool" data-tool="highlighter"><span>▰</span>Highlight</button><button class="tool" data-tool="eraser"><span>⌫</span>Eraser</button></div></div><div class="panel-group"><div class="panel-label">YOUR COLOR <span>02</span></div><div class="color-picker-row"><input type="color" id="customColor" value="#ed6b91" aria-label="Choose custom color"><div><b id="colorCode">#ED6B91</b><small>Custom color</small></div></div><div class="swatches" id="swatches"><button style="--c:#ed6b91" data-color="#ed6b91" aria-label="Pink"></button><button style="--c:#f36b55" data-color="#f36b55" aria-label="Coral"></button><button style="--c:#ffad45" data-color="#ffad45" aria-label="Orange"></button><button style="--c:#f5d34f" data-color="#f5d34f" aria-label="Yellow"></button><button style="--c:#6fba83" data-color="#6fba83" aria-label="Green"></button><button style="--c:#55b9b0" data-color="#55b9b0" aria-label="Teal"></button><button style="--c:#6599df" data-color="#6599df" aria-label="Blue"></button><button style="--c:#9175c9" data-color="#9175c9" aria-label="Purple"></button><button style="--c:#a77859" data-color="#a77859" aria-label="Brown"></button><button style="--c:#393746" data-color="#393746" aria-label="Dark grey"></button><button style="--c:#ffffff" data-color="#ffffff" aria-label="White"></button><button style="--c:#b7bdc8" data-color="#b7bdc8" aria-label="Grey"></button></div></div><div class="panel-group"><div class="panel-label">BRUSH SIZE <span>03</span></div><div class="size-control"><input type="range" id="brushSize" min="1" max="70" value="12"><b id="sizeValue">12 px</b></div></div><div class="panel-group panel-actions"><div class="panel-label">PAGE ACTIONS</div><button class="wide-tool" id="clearBtn">⌫ <span>Clear coloring</span></button><button class="wide-tool" id="fitBtn">⤢ <span>Fit page to screen</span></button><div class="zoom-row"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomValue">100%</span><button id="zoomIn" aria-label="Zoom in">＋</button></div></div><div class="download-area"><button class="btn btn-primary download-btn" id="downloadBtn">↓ Download PNG</button><button class="btn btn-outline download-btn" id="downloadPdfBtn">↓ Download PDF page</button><small>High-quality artwork · Saved locally</small></div></aside>
+<div class="work-area"><div class="workbar"><div><span class="live-dot"></span> CANVAS <span class="canvas-dimensions" id="canvasDimensions">A4 · Portrait</span></div><div class="workbar-right"><span id="activeToolLabel">Brush</span><span class="separator">·</span><span id="activeColorDot"></span></div></div><div class="canvas-viewport" id="canvasViewport"><div class="paper-wrap" id="paperWrap"><canvas id="pageCanvas" width="800" height="1100"></canvas><canvas id="drawCanvas" width="800" height="1100"></canvas></div></div><div class="canvas-footer"><span>✧ Tip: Use your finger, mouse or stylus to color.</span><span id="saveStatus">Your work stays in this browser</span></div></div></div></div>
+</div></section>
+<section class="closing"><div class="closing-flower">✿</div><div><span class="eyebrow">A WORLD OF YOUR OWN</span><h2>Every page is a new beginning.</h2><p>Take a breath, pick a color, and enjoy the little things.</p></div><a class="btn btn-light" href="#studio">Make something <span>→</span></a></section>
+</main><footer><a class="brand" href="#home"><span class="brand-mark">✿</span> My Color <b>Books</b></a><span>Made with a little love and a lot of color. © 2026 My Color Books</span><a href="#home">Back to top ↑</a></footer>
+<div class="modal-backdrop" id="blankModal" hidden><div class="blank-dialog" role="dialog" aria-modal="true" aria-labelledby="blankTitle"><button class="modal-close" id="closeBlank" aria-label="Close">×</button><span class="step-label">A FRESH START</span><h3 id="blankTitle">Create your blank page</h3><p>Choose a page size and background to begin.</p><label>PAGE SIZE<select id="blankSize"><option value="a4">A4 · Portrait</option><option value="a5">A5 · Portrait</option><option value="custom">Custom size</option></select></label><div class="custom-dimensions" id="customDimensions" hidden><label>WIDTH (mm)<input id="customWidth" type="number" min="50" max="500" value="210"></label><label>HEIGHT (mm)<input id="customHeight" type="number" min="50" max="700" value="297"></label></div><label>BACKGROUND COLOR<input id="blankBackground" type="color" value="#ffffff"></label><button class="btn btn-primary" id="createBlank">Create page →</button></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body></html>
